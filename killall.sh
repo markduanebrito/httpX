@@ -1,6 +1,11 @@
 sudo killall Xvfb
 sudo killall firefox-esr
 sudo killall xtightvnc
+sudo killall ncat
+sudo killall nc
+sudo killall xdotool
+sudo killall firefox
+sudo killall xterm
 sudo killall xterm
 sudo killall websockify
 sudo killall x11vnc 
