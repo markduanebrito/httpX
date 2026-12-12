@@ -1,5 +1,6 @@
 #/bin/bash
 export DISPLAY=:0
+rm -Rf /tmp/.X0-lock
 ./killall.sh
 export INC=/usr/share/perl5
 nohup Xvfb :0 -listen tcp -screen 0 1280x1024x24 &
