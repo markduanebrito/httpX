@@ -1,6 +1,9 @@
 #/bin/bash
+export DISPLAY=:0
+./killall.sh
 export INC=/usr/share/perl5
-#cd ..
+nohup Xvfb :0 -listen tcp -screen 0 1280x1024x24 &
+sleep 2; twm & firefox-esr & xterm -rv & xterm -rv & xhost +
 while true;
 do
   ncat --sh-exec "./response.sh" -p 8888 -l --keep-open -m 100
