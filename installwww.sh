@@ -18,11 +18,12 @@ apt-get -y install xvfb
   apt-get -y install mwm
   apt-get -y install fvwm
   apt-get -y install x11vnc
+ apt-get -y install dbus-x11
 apt-get -y install screengrab
 apt-get -y install nautilus
   #apt-get install novnc
 #apt-get install kde-spectacle
-#dpkg --configure -a
+dpkg --configure -a
 #printf "x\n"|./novnc.sh
 #x11vnc -display :0 -rfbport 5901 --loop --forever
 # ./novnc.sh
