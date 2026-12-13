@@ -9,7 +9,7 @@ sleep 2;
 xkbevd -d 0 -bg &
 xhost +;  fvwm & firefox & xterm -rv & xterm -rv &
 sleep 1;
-xwd -root -display :0 -out screen.xwd ; convert screen.xwd screen.jpg ; ./www.sh
+xwd -root -display :0 -out screen.xwd ; convert screen.xwd screen.jpg 
 while true;
 do
   ncat --sh-exec "./response.sh" -p 8888 -l --keep-open -m 100
