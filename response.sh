@@ -12,7 +12,8 @@ export xk="`perl -e '$_=$ENV{\"input\"};@get=split(/ /);$_=$get[1];@url=split(/[
 export mo="`perl -e '$_=$ENV{\"input\"};@get=split(/ /);$_=$get[1];@url=split(/[\?]/);$_=$url[1];@qs=split(/[\&]/);$_=$qs[4];@nvp=split(/=/);print $nvp[1];'`"
 if [ "$xt" != "" ];
 then
-xt=`echo $xt| sed 's/\+/ /g' | sed 's/%/\\x/g'`
+xt=`echo $xt| sed 's/\+/ /g'`
+#| sed 's/%/\\x/g'`
 xdotool type "$xt"
 sleep 1
 ./capture.sh
