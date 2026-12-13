@@ -1,10 +1,6 @@
 #/bin/bash
 export DISPLAY=:0
 killall xdotool
-urldecode() {
-    local data="${1//+/ }"
-    printf '%b' "${data//%/\\x}"
-}
 read input
 export input
 #echo $input >> login.out
@@ -16,7 +12,7 @@ export xk="`perl -e '$_=$ENV{\"input\"};@get=split(/ /);$_=$get[1];@url=split(/[
 export mo="`perl -e '$_=$ENV{\"input\"};@get=split(/ /);$_=$get[1];@url=split(/[\?]/);$_=$url[1];@qs=split(/[\&]/);$_=$qs[4];@nvp=split(/=/);print $nvp[1];'`"
 if [ "$xt" != "" ];
 then
-xt=$(urldecode "$xt")
+xt=`echo $xt| sed 's/ /\+/g' | sed 's/%/\\x/g'`
 xdotool type "$xt"
 sleep 1
 ./capture.sh
