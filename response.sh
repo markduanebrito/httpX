@@ -12,7 +12,16 @@ export xk="`perl -e '$_=$ENV{\"input\"};@get=split(/ /);$_=$get[1];@url=split(/[
 export mo="`perl -e '$_=$ENV{\"input\"};@get=split(/ /);$_=$get[1];@url=split(/[\?]/);$_=$url[1];@qs=split(/[\&]/);$_=$qs[4];@nvp=split(/=/);print $nvp[1];'`"
 if [ "$xt" != "" ];
 then
-xt=`echo $xt| sed -e 's/+/ /g' -e 's/%/\\x/g' | xargs -0 printf '%b'`
+xt=`echo $xt | awk '
+{
+    gsub(/\+/," ");                 # + → space
+    while (match($0, /%[0-9A-Fa-f]{2}/)) {
+        hex = substr($0, RSTART+1, 2)
+        char = sprintf("%c", strtonum("0x" hex))
+        $0 = substr($0, 1, RSTART-1) char substr($0, RSTART+3)
+    }
+    print
+}'`
 #| sed 's/%/\\x/g'`
 xdotool type "$xt"
 sleep 1
