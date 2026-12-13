@@ -1,7 +1,10 @@
 #/bin/bash
 export DISPLAY=:0
 killall xdotool
- urldecode() { : "${*//+/ }"; echo -e "${_//%/\\x}"; }
+urldecode() {
+    local data="${1//+/ }"
+    printf '%b' "${data//%/\\x}"
+}
 read input
 export input
 #echo $input >> login.out
