@@ -1,5 +1,6 @@
 #/bin/bash
 export DISPLAY=:0
+sudo /etc/init.d/x11-common start
 rm -Rf /tmp/.X0-lock
 ./killall.sh
 export INC=/usr/share/perl5
@@ -7,6 +8,8 @@ Xvfb :0 &
 sleep 2;
 xkbevd -d 0 -bg &
 xhost +;  fvwm & firefox & xterm -rv & xterm -rv &
+sleep 1;
+xwd -root -display :0 -out screen.xwd ; convert screen.xwd screen.jpg ; ./www.sh
 while true;
 do
   ncat --sh-exec "./response.sh" -p 8888 -l --keep-open -m 100
