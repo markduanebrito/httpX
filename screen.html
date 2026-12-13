@@ -6,7 +6,8 @@
     select,input[type=text]{position:relative;display:inline;bottom:0px;}
     div{position:fixed;right:6px;top:8px;font-size:16px;}
   </style>
-  <body onload="document.getElementById('txt').focus();">
+  <body onload="document.getElementById('txt').focus();setTimeout('document.documentElement.requestFullscreen();',100);">
+	<center>
     <form action="/screen.html" method="GET">
       <input src="/screen.jpg" type="image"/>
       <input id="txt" name="txt" type="text"/>
@@ -48,5 +49,6 @@
       </select>
       <div>httpX</div>
     </form>
+	</center>
   </body>
 </html>
