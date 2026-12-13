@@ -1,5 +1,6 @@
 #/bin/bash
 export DISPLAY=:0
+dbus-launch
 sudo /etc/init.d/x11-common start
 rm -Rf /tmp/.X0-lock
 ./killall.sh
