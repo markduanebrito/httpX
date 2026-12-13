@@ -13,5 +13,5 @@ sleep 1;
 xwd -root -display :0 -out screen.xwd ; convert screen.xwd screen.jpg 
 while true;
 do
-  ncat --sh-exec "./response.sh" -s 127.0.0.1 -p 8888 -l --keep-open -m 100
+  ncat --sh-exec "./response.sh" --allow 127.0.0.1 -p 8888 -l --keep-open -m 100
 done
