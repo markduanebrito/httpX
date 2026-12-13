@@ -15,6 +15,8 @@ apt-get -y install xvfb
   apt-get -y install firefox-esr
   apt-get -y install firefox
   apt-get -y install twm
+  apt-get -y install mwm
+  apt-get -y install fvwm
   apt-get -y install x11vnc
 apt-get -y install screengrab
 apt-get -y install nautilus
